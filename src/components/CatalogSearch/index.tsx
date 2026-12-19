@@ -117,12 +117,17 @@ export function CatalogSearch({
 
   return (
     <div className={`relative w-full min-w-0 ${className}`}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-500">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </svg>
       <input
         type="search"
+        aria-label="Поиск по каталогу"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
-        className="w-full min-w-0 rounded-full border border-border-subtle bg-white px-4 py-2 pr-12 text-sm outline-none focus:border-accent-strong"
+        className="h-10 w-full min-w-0 rounded-full border border-border-subtle bg-zinc-50 pr-9 pl-9 text-sm outline-none focus:border-accent-strong focus:bg-white [&::-webkit-search-cancel-button]:hidden"
       />
 
       <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">

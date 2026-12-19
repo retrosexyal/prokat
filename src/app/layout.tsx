@@ -101,6 +101,9 @@ export default function RootLayout({
                 </div>
 
                 <div className="flex max-w-2xl flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-500 sm:justify-end sm:text-sm">
+                  <Link href="/business" className="font-semibold text-zinc-800 hover:text-black">
+                    Для пунктов проката
+                  </Link>
                   <Link
                     href="/contact"
                     className="transition-colors hover:text-zinc-900"

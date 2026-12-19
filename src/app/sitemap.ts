@@ -3,6 +3,7 @@ import { CITIES } from "@/lib/cities";
 import { getAllCategories } from "@/lib/categories";
 import { getApprovedProducts } from "@/lib/products";
 import { getProductPath } from "@/lib/routes";
+import { rentals } from "@/lib/rentals";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://prokatik.by";
@@ -25,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: now },
+    { url: `${base}/business` },
+    ...rentals.map(({ slug }) => ({ url: `${base}/business/${slug}` })),
     { url: `${base}/all`, lastModified: now },
     { url: `${base}/terms`, lastModified: now },
     { url: `${base}/rules`, lastModified: now },

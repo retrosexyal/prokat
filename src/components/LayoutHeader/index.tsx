@@ -25,126 +25,50 @@ export async function LayoutHeader({ forcedRegion }: LayoutHeaderProps = {}) {
 
   return (
     <header className="border-b border-border-subtle bg-header">
-      <div className="mx-auto max-w-6xl px-4 py-3 sm:py-4">
-        <div className="flex items-center justify-between gap-3 md:hidden">
-          <Link href="/" className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-bold text-black">
-                P
-              </span>
-
-              <div className="min-w-0 leading-tight">
-                <div className="truncate text-lg font-semibold text-zinc-900">
-                  Prokatik.by
-                </div>
-                <div className="text-[11px] text-zinc-500">
-                  Товары в аренду
-                </div>
-              </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3 text-sm whitespace-nowrap sm:gap-x-5 sm:py-4 min-[1100px]:flex-nowrap">
+        <Link href="/" className="mr-auto flex items-center gap-2">
+          <span className="grid size-10 place-items-center rounded-full bg-accent text-lg font-bold text-black">
+            P
+          </span>
+          <div className="leading-tight">
+            <div className="text-lg font-semibold">Prokatik.by</div>
+            <div className="text-[11px] text-zinc-500">
+              Товары в аренду<span className="hidden sm:inline"> · Беларусь</span>
             </div>
-          </Link>
+          </div>
+        </Link>
 
-          <Link
-            href="/dashboard"
-            className="shrink-0 rounded-full border border-accent-strong bg-accent px-4 py-2 text-xs font-medium text-black hover:bg-accent-strong"
-          >
-            Кабинет
-          </Link>
+        <div className="order-2 flex w-full min-w-0 items-center gap-2 sm:gap-4 min-[1100px]:order-none min-[1100px]:flex-1">
+          <Suspense fallback={<div className="h-10 flex-1 rounded-full bg-zinc-100" />}>
+            <CatalogSearch placeholder="Поиск" />
+          </Suspense>
+          <CitySelector initialRegion={initialRegion} />
         </div>
 
-        <div className="mt-3 flex items-center gap-3 overflow-x-auto pb-1 md:hidden">
-          <div className="min-w-0 flex-1">
-            <CitySelector initialRegion={initialRegion} />
-          </div>
-
-          <Link
-            href="/all"
-            className="shrink-0 rounded-full border border-border-subtle bg-white px-4 py-2 text-sm text-zinc-700 transition hover:bg-zinc-50"
-          >
+        <nav
+          aria-label="Основная навигация"
+          className="order-3 flex w-full items-center justify-evenly gap-1 font-medium max-md:border-t max-md:border-border-subtle max-md:pt-1 md:order-none md:w-auto md:gap-2"
+        >
+          <Link href="/all" className="rounded-lg px-2 py-2 hover:bg-zinc-100">
             Каталог
           </Link>
-
-          <Link
-            href="/contact"
-            className="shrink-0 rounded-full border border-border-subtle bg-white px-4 py-2 text-sm text-zinc-700 transition hover:bg-zinc-50"
-          >
+          <Link href="/contact" className="rounded-lg px-2 py-2 hover:bg-zinc-100">
             Контакты
           </Link>
-
-          {showGuestBookingsLink ? (
-            <Link
-              href="/my-bookings"
-              className="shrink-0 rounded-full border border-border-subtle bg-white px-4 py-2 text-sm text-zinc-700 transition hover:bg-zinc-50"
-            >
+          {showGuestBookingsLink && (
+            <Link href="/my-bookings" className="rounded-lg px-2 py-2 hover:bg-zinc-100">
               Мои брони
             </Link>
-          ) : null}
-        </div>
+          )}
+        </nav>
 
-        <div className="mt-3 md:hidden">
-          <Suspense
-            fallback={<div className="h-11 w-full rounded-full bg-white" />}
-          >
-            <CatalogSearch />
-          </Suspense>
-        </div>
-
-        <div className="hidden items-center justify-between gap-4 md:flex">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-lg font-bold text-black">
-              P
-            </span>
-
-            <div className="flex flex-col leading-tight">
-              <span className="text-lg font-semibold">Prokatik.by</span>
-              <span className="text-[11px] text-zinc-500">
-                Товары в аренду · Беларусь
-              </span>
-            </div>
-          </Link>
-
-          <div className="min-w-0 max-w-md flex-1">
-            <Suspense
-              fallback={<div className="h-11 w-full rounded-full bg-white" />}
-            >
-              <CatalogSearch />
-            </Suspense>
-          </div>
-
-          <nav className="flex items-center gap-3 text-sm">
-            <CitySelector initialRegion={initialRegion} />
-
-            <Link
-              href="/all"
-              className="rounded-md px-3 py-2 hover:bg-zinc-100"
-            >
-              Каталог
-            </Link>
-
-            <Link
-              href="/contact"
-              className="rounded-md px-3 py-2 hover:bg-zinc-100"
-            >
-              Контакты
-            </Link>
-
-            {showGuestBookingsLink ? (
-              <Link
-                href="/my-bookings"
-                className="rounded-md px-3 py-2 hover:bg-zinc-100"
-              >
-                Мои брони
-              </Link>
-            ) : null}
-
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center rounded-full border border-accent-strong bg-accent px-4 py-2 font-medium text-black hover:bg-accent-strong"
-            >
-              Личный кабинет
-            </Link>
-          </nav>
-        </div>
+        <Link
+          href="/dashboard"
+          className="rounded-full border border-accent-strong bg-accent px-4 py-2.5 font-semibold text-black transition-colors hover:bg-accent-strong"
+        >
+          <span className="hidden sm:inline">Личный кабинет</span>
+          <span className="sm:hidden">Кабинет</span>
+        </Link>
       </div>
     </header>
   );

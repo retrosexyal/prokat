@@ -120,14 +120,14 @@ export function CitySelector({ initialRegion }: CitySelectorProps) {
   }
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex shrink-0 items-center gap-2">
       <span className="hidden text-xs text-zinc-500 sm:inline">Город:</span>
 
       <div className="relative">
         <select
           value={selectedRegion}
           onChange={(e) => handleChange(e.target.value as RegionSlug)}
-          className="rounded-full border border-border-subtle bg-white px-3 py-2 pr-8 text-xs text-zinc-700 outline-none transition focus:border-accent-strong sm:text-sm"
+          className="h-10 cursor-pointer rounded-full border border-border-subtle bg-white px-2 text-sm text-zinc-700 outline-none transition focus:border-accent-strong sm:px-3"
           aria-label="Выбор города"
         >
           {options.map((option) => (
